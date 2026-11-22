@@ -62,6 +62,13 @@ UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
 UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
 UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 
+# BE10000 的 IPQ95XX 构建引入 honk 核心和 LuCI 界面
+if [[ "$WRT_CONFIG" == "IPQ95XX" ]]; then
+	UPDATE_PACKAGE "honk" "QiuSimons/luci-app-honk" "master"
+	test -f ./package/luci-app-honk/honk/Makefile || exit 1
+	test -f ./package/luci-app-honk/luci-app-honk/Makefile || exit 1
+fi
+
 UPDATE_PACKAGE "diskmanager" "4IceG/luci-app-mini-diskmanager" "main"
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
 UPDATE_PACKAGE "qmodem" "FUjr/QModem" "main"

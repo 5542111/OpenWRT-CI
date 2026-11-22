@@ -58,6 +58,14 @@ Scripts——自定义脚本
 
 Config——自定义配置
 
+## BE10000 的 honk 支持
+
+`QCB-ALL` 的 `IPQ95XX` 配置默认包含 [QiuSimons/luci-app-honk](https://github.com/QiuSimons/luci-app-honk) 的 honk 核心、LuCI 界面和 Doona 面板。
+
+构建时从上游 `master` 分支引入软件包，按其 Makefile 锁定的版本准备 Rust、Zig 和 bpf-linker，并交叉编译 aarch64 静态核心。固件启用本机内核 BTF、cgroup BPF、网络命名空间和接收追踪支持，无需外置 `vmlinux-btf` 包。工具链版本和核心信息保存在 CI 的 `build-reports` 附件中。
+
+可手动运行 `QCB-ALL`，勾选 `TEST` 仅生成并检查配置；不勾选则编译固件和 honk 核心。首次使用需在 LuCI 中填写节点或订阅并启用服务，主配置位于 `/etc/honk/config.dae`，节点与订阅位于 `/etc/honk/config.d/node.dae`。
+
 ## Star History
 
 <a href="https://www.star-history.com/?repos=vikingyfy%2Fopenwrt-ci&type=date&legend=top-left">
