@@ -16,6 +16,7 @@ on:
         options:
           - AIROHA-AN7581
           - AIROHA-AN7583
+          - BE10000-HONK
           - IPQ53XX
           - IPQ60XX-WIFI-NO
           - IPQ60XX-WIFI-YES
